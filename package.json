@@ -1,0 +1,35 @@
+{
+  "name": "restful-bookerherokuapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "homepage": "https://github.com/ncolley43/restful-bookerherokuapp#readme",
+  "bugs": {
+    "url": "https://github.com/ncolley43/restful-bookerherokuapp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ncolley43/restful-bookerherokuapp.git"
+  },
+  "author": "Nik",
+  "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:api": "playwright test tests/api/postman.spec.ts",
+    "test:newman": "newman run postman/collection.json --env-var \"baseUrl=https://restful-booker.herokuapp.com\" --env-var \"username=admin\" --env-var \"password=password123\" --env-var \"basic_auth_083a=YWRtaW46cGFzc3dvcmQxMjM=\" -r cli,htmlextra --reporter-htmlextra-export reports/report.html & start \"\" reports\\report.html"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/newman": "^5.3.6",
+    "@types/node": "^26.6.11",
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1",
+    "typescript": "^7.0.2"
+  }
+}
