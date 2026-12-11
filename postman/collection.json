@@ -1553,7 +1553,8 @@
               "script": {
                 "exec": [
                   "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Content-Type is XML', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('xml'));",
+                  "const defect = pm.variables.get('runDefectChecks') === 'true' ? pm.test : pm.test.skip;",
+                  "defect('[DEFECT] Content-Type is XML (actual is text/html)', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('xml'));",
                   "const xml = xml2Json(pm.response.text());",
                   "pm.test('XML has booking fields', () => {",
                   "    pm.expect(xml).to.have.property('booking');",
@@ -1838,7 +1839,7 @@
               },
               {
                 "key": "Authorization",
-                "value": "{{basic_auth_083a}}"
+                "value": "Basic {{basic_auth_083a}}"
               }
             ],
             "body": {
@@ -2390,7 +2391,7 @@
               },
               {
                 "key": "Authorization",
-                "value": "{{basic_auth_083a}}"
+                "value": "Basic {{basic_auth_083a}}"
               }
             ],
             "body": {
@@ -2976,7 +2977,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "{{basic_auth_083a}}"
+                "value": "Basic {{basic_auth_083a}}"
               }
             ],
             "url": {

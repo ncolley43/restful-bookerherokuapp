@@ -3,14 +3,10 @@ import newman, { type NewmanRunSummary } from 'newman';
 import path from 'node:path';
 
 test('Restful-Booker Postman API collection passes', async () => {
-  const username = process.env.RESTFUL_BOOKER_USERNAME;
-  const password = process.env.RESTFUL_BOOKER_PASSWORD;
-
-  if (!username || !password) {
-    throw new Error(
-      'Set RESTFUL_BOOKER_USERNAME and RESTFUL_BOOKER_PASSWORD before running the API tests.',
-    );
-  }
+  // Defaults are the public demo credentials documented by Restful-Booker.
+  // `||` (not `??`) so an empty value, e.g. an unset CI secret, also falls back.
+  const username = process.env.RESTFUL_BOOKER_USERNAME || 'admin';
+  const password = process.env.RESTFUL_BOOKER_PASSWORD || 'password123';
 
   const basicAuth = Buffer.from(`${username}:${password}`).toString('base64');
   const summary = await new Promise<NewmanRunSummary>((resolve, reject) => {
