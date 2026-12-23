@@ -22,9 +22,12 @@
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:api": "playwright test tests/api/postman.spec.ts",
-    "test:newman": "newman run postman/collection.json --env-var \"baseUrl=https://restful-booker.herokuapp.com\" --env-var \"username=admin\" --env-var \"password=password123\" --env-var \"basic_auth_083a=YWRtaW46cGFzc3dvcmQxMjM=\" -r cli,htmlextra --reporter-htmlextra-export reports/report.html & start \"\" reports\\report.html"
+    "test:newman": "newman run postman/collection.json --env-var \"baseUrl=https://restful-booker.herokuapp.com\" --env-var \"username=admin\" --env-var \"password=password123\" --env-var \"basic_auth_083a=YWRtaW46cGFzc3dvcmQxMjM=\" -r cli,htmlextra --reporter-htmlextra-export reports/report.html & start \"\" reports\\report.html",
+    "test:a11y": "playwright test tests/ui/accessibility.spec.ts",
+    "report": "playwright show-report"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@types/newman": "^5.3.6",
     "@types/node": "^26.6.11",
